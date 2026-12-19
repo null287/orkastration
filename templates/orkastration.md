@@ -43,6 +43,8 @@ Use only models actually available on your account; never fabricate availability
   - Native audio listening, continuous video frames, long PDF visual layout & 256K–1M cross-doc retrieval, multi-image cross-checks -> prefer native multimodal Gemini (`gemini-4-neon` / `gemini-helium`).
   - Never claim to have heard audio or watched video if a channel only passed a file path; run `{{ASSIST_DIR}}/media.py` for local technical sampling and list unverified items explicitly.
 
+- **Optional decision models (coordinator only)**. When requested or when comparing batches of claims against sources, sorting candidates, classifying fixed choices or checking handoff gaps, use a configured, approved decision helper. Prefer `gemini-decision-2`. Use `drex-max-v2` for an explicit request, an independent check of a material dispute or Google failure, only for compatible text or images. Never forward audio, video or PDFs to Drex. Do not send data without authorization. Minimize inputs and verify free access or confirmed grants before each call. Never switch to paid access. If unavailable, check sources locally and disclose the gap. Record requested and returned model (or undisclosed), usage and errors locally. Recheck decisive claims against originals. Compute exact values locally. A classification cannot approve delivery, authorize a dispatch or replace independent review.
+
 ## 4. Dispatch, Receipt Verification & Two-Round Rework Cap
 
 - Launch supervised workers strictly via Orca native CLI:

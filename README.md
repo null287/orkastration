@@ -29,19 +29,30 @@
 
 ---
 
-## Why Orkastration
+## Who does what?
 
-A single model answering and reviewing its own work tends to miss edge cases, burn flagship quota on routine tasks, and bloat context with hundreds of unused MCP tools.
+Give Orca's main chat a goal, constraints and acceptance criteria. It answers simple questions directly. For parallel evidence collection, specialist work or an independent challenge, it delegates bounded tasks and checks the combined result.
 
-**Orkastration** turns Orca's native orchestration CLI into a clean, repeatable top-to-bottom workflow:
+**Try this after installation**
 
-- **One-Prompt Install**: Paste this repo link into Orca and let your agent preview (`--dry-run`), back up existing rules, install, and run `doctor.py`.
-- **Modality & Quota-Pool Split**: Route code/text/log checks to an independent code-strong pool (Codex) and native audio/video/long-PDF/UI batches to multimodal Gemini (`gemini-helium` / `gemini-4-neon`).
-- **Clean Cross-Vendor Blind Audit**: Never let an author self-certify; audit in a separate read-only session from another vendor with a hard **2-round auto-rework cap**.
-- **Deterministic Local Verification**: Confirm real `taskId` / `dispatchId` / coordinator / worktree settlement directly against Orca's local SQLite databases via `receipt.py`.
-- **Reversible by Default**: Zero personal data, zero bundled binaries, automatic timestamped backups before writing, and byte-exact restoration of existing `AGENTS.md` content outside managed markers on `--uninstall`.
+> Check this project's installation guide. Have one worker try it in a disposable directory and another independently compare the claims to the source. List discrepancies. Leave my real settings untouched.
 
----
+- **Workers** inspect files or run tests within scope. One writer per file. Workers cannot delegate.
+- **Decision models** can classify a batch of claims as supported, contradicted or unknown. The coordinator rechecks originals. An untested claim stays unknown.
+- **Independent reviewers** get the original evidence and acceptance criteria. Use a clean read-only session from another provider where appropriate. Escalate unresolved blockers after two automatic rework rounds.
+- **Local checks** verify task ownership and state. The coordinator still checks content and looks up interrupted work before retrying.
+
+### Optional decision support
+
+Installation adds routing rules only. Bring an approved helper and cloud access. No weights, credentials or billing changes are included. Prefer `gemini-decision-2`. For explicit requests, disputed results or Google outages, use `drex-max-v2` for compatible text or images only. Never send audio, video or PDFs directly to Drex. Send only authorized minimal inputs after confirming free access or grants. Otherwise review locally and disclose the gap.
+
+### What the tests missed
+
+All three suites passed before release, but an independent reviewer caught `task_id` in the example where the tool returned `task`. A parser using the example would miss the value. The review also caught backup ordering, uninstall wording and stale staged names. The first retest cleared all four issues and matched all 11 receipt fields and values.
+
+![Reformatted screenshot of redacted local review excerpts in Chinese, first review and retest](./docs/assets/review.png)
+
+A local snapshot spanning Dec 6–19, 2026 recorded 43 runs, 225 tasks and 240 dispatches (223 succeeded, 9 failed, 8 stopped). These include development tests. Dispatch states do not measure deliverable quality or time saved.
 
 ## Quick Start (Paste Into Orca)
 
@@ -59,7 +70,7 @@ Your Orca agent follows [`INSTALL_FOR_AGENTS.md`](./INSTALL_FOR_AGENTS.md) step 
 
 ## Architecture (Top-to-Bottom)
 
-Every non-trivial task flows strictly **top-to-bottom** through five explicit gates:
+Example with cross-provider review. Choose workers as needed and check available models and quotas locally. The flowchart below shows the optional decision branch.
 
 ```text
 ╔═════════════════════════════════════════════════════════════════════════════╗
@@ -142,6 +153,8 @@ flowchart TD
 
     T1 --> MERGE["Collect Candidate Output + Raw Evidence"]
     T2 --> MERGE
+    COORD -. "Optional batch checks" .-> DEC["gemini-decision-2 / drex-max-v2"]
+    DEC -. "Recheck sources" .-> MERGE
     MERGE --> AUDIT["Layer 3: Cross-Vendor Blind Audit (Clean Read-Only)<br/>Opposite vendor family (Codex Astra High <-> Gemini Neon High)"]
 
     AUDIT --> GATE{"Blocking Defects?"}
@@ -160,10 +173,15 @@ sequenceDiagram
     participant User
     participant Coord as Coordinator (Neon High)
     participant Exec as Worker (Helium / Astra Medium)
+    participant Dec as Decision helper
     participant Audit as Blind Auditor (Opposite Vendor, Read-Only)
     participant Local as Local Gate (receipt.py)
 
     User->>Coord: Submit complex task
+    opt Authorized batch check
+        Coord->>Dec: Minimal inputs and choices
+        Dec-->>Coord: Labels for source review
+    end
     Coord->>Exec: worker-start --worktree current (bounded spec)
     Exec-->>Coord: worker_done (artifacts + evidence paths)
     Coord->>Audit: Clean read-only audit (raw files + criteria)

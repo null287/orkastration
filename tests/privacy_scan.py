@@ -1,4 +1,5 @@
 """Generic zero-PII, zero-secret, and zero-binary scanner for public publishing."""
+import hashlib
 import os
 import re
 import sys
@@ -32,6 +33,9 @@ def scan(extra_terms: list[str] | None = None) -> list[str]:
         if not path.is_file():
             continue
         rel = path.relative_to(ROOT).as_posix()
+        # Only the visually reviewed, redacted receipt image is allowed.
+        if rel == "docs/assets/review.png" and hashlib.sha256(path.read_bytes()).hexdigest() == "a808558bb67494f2c61fa225c7e1f669a81e58706ef69d19781300fa2126cc76":
+            continue
         if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
             findings.append(f"[BINARY/BACKUP] {rel}")
             continue

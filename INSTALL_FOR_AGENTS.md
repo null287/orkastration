@@ -6,6 +6,10 @@ Follow these steps strictly in order. Do not skip backups, do not overwrite unre
 
 ---
 
+## Optional decision support
+
+Install only the routing instructions. This package does not supply decision clients, credentials, local weights or API access. Leave existing accounts and billing untouched. If no approved helper exists, use local checks. Report helper availability separately from doctor results. Only claim a live connection after verifying a real response to an authorized test.
+
 ## Prerequisites
 - **Python >= 3.10** (standard library only; no `pip install` needed).
 - **Node.js >= 20** (only required if enabling optional `adapters/mcp-gateway` or `adapters/mcp-apps-kit`).
