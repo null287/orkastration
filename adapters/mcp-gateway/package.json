@@ -1,0 +1,12 @@
+{
+  "name": "orca-mcp-gateway-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardened 3-tool stdio lazy-loading bridge for a loopback MCPJungle gateway",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

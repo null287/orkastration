@@ -1,0 +1,13 @@
+{
+  "name": "orca-mcp-apps-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-CDN SEP-1865 MCP Apps interactive card server for Codex and Claude chats inside Orca",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

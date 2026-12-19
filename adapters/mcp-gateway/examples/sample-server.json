@@ -1,0 +1,7 @@
+{
+  "name": "example_heavy_mcp",
+  "transport": "stdio",
+  "description": "Replace with a heavy, infrequently used MCP server you want hidden behind the 3-tool lazy gateway",
+  "command": "node",
+  "args": ["/path/to/your-heavy-mcp/server.js"]
+}
