@@ -1,6 +1,6 @@
 # Agent Installation Guide (`INSTALL_FOR_AGENTS.md`)
 
-> **Audience**: AI agents running inside Orca (Antigravity, Codex, Claude Code, etc.) when a user shares this GitHub repository URL and asks you to install the multi-model collaboration kit.
+> **Audience**: AI agents running inside Orca (Antigravity, Codex, Claude Code, etc.) when a user shares this GitHub repository URL (`README.md` / `README.zh-CN.md`) and asks you to install the multi-model collaboration kit.
 
 Follow these steps strictly in order. Do not skip backups, do not overwrite unrelated user rules, and do not enable paid upgrades or third-party binaries without explicit user confirmation.
 
