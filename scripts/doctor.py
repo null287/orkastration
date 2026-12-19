@@ -1,4 +1,4 @@
-"""Read-only readiness check for an installed orca-multi-model-kit setup."""
+"""Read-only readiness check for an installed Orkastration setup."""
 import argparse
 import ast
 import json
@@ -10,9 +10,9 @@ from pathlib import Path
 
 KIT_ROOT = Path(__file__).resolve().parents[1]
 ASSIST_DIR = KIT_ROOT / "src" / "assist"
-BEGIN_MARKER = "<!-- BEGIN ORCA-MULTI-MODEL-KIT -->"
-END_MARKER = "<!-- END ORCA-MULTI-MODEL-KIT -->"
-MANAGED_FILE_MARKER = "<!-- MANAGED-BY: orca-multi-model-kit -->"
+BEGIN_MARKER = "<!-- BEGIN ORKASTRATION -->"
+END_MARKER = "<!-- END ORKASTRATION -->"
+MANAGED_FILE_MARKER = "<!-- MANAGED-BY: orkastration -->"
 
 
 def check_py_syntax(paths: list[Path]) -> list[dict]:
@@ -58,7 +58,7 @@ def run_doctor(home: Path) -> dict:
     py_files = sorted(ASSIST_DIR.glob("*.py")) + sorted((KIT_ROOT / "scripts").glob("*.py"))
     compile_checks = check_py_syntax(py_files)
 
-    agy_rule = home / ".gemini" / "config" / "rules" / "orca-multi-model.md"
+    agy_rule = home / ".gemini" / "config" / "rules" / "orkastration.md"
     codex_agents = home / ".codex" / "AGENTS.md"
 
     agy_text = agy_rule.read_bytes().decode("utf-8") if agy_rule.exists() else ""

@@ -1,152 +1,313 @@
+```text
+ ██████╗ ██████╗ ██╗  ██╗ █████╗ ███████╗████████╗██████╗  █████╗ ████████╗██╗ ██████╗ ███╗   ██╗
+██╔═══██╗██╔══██╗██║ ██╔╝██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔══██╗╚══██╔══╝██║██╔═══██╗████╗  ██║
+██║   ██║██████╔╝█████╔╝ ███████║███████╗   ██║   ██████╔╝███████║   ██║   ██║██║   ██║██╔██╗ ██║
+██║   ██║██╔══██╗██╔═██╗ ██╔══██║╚════██║   ██║   ██╔══██╗██╔══██║   ██║   ██║██║   ██║██║╚██╗██║
+╚██████╔╝██║  ██║██║  ██╗██║  ██║███████║   ██║   ██║  ██║██║  ██║   ██║   ██║╚██████╔╝██║ ╚████║
+ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
+```
+
 <div align="center">
 
-# Orca Multi-Model Kit
+# Orkastration · 我靠协作
 
-**零个人信息、发链接给 Orca 即可一键装机的多模型协同架构套件**
+**零个人信息、把链接贴给 Orca 就能一键装好的多模型协同架构**
 
-将旗舰统筹模型（**Gemini Neon**）、高速多模态与超长上下文执行引擎（**Gemini Helium**）、独立周池代码核查主力（**Codex Astra Medium**）、跨厂商干净独立终审（**Codex Astra High**）以及本机确定性回执验真（`receipt.py`）串成一套开箱即用的生产级协作流水线。
+*`Orka` 谐音「我靠」+ 贴近 `Orchestra` 读音的「协作」——主控拆单、双引擎并行、跨厂独立盲审、本地回执核验一站跑通*
 
-<p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/Python-%3E%3D%203.10-3776AB.svg?logo=python&logoColor=white" alt="Python >= 3.10" />
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D%2020%20(可选)-339933.svg?logo=node.js&logoColor=white" alt="Node.js >= 20 可选" />
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-475569.svg" alt="跨平台支持" />
-  <img src="https://img.shields.io/badge/Orca-原生多模型编排-059669.svg" alt="Orca 原生编排" />
-</p>
+[English](./README.md) · **简体中文**
 
-<p>
-  <a href="README.md">English</a> · <strong>简体中文</strong>
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563eb.svg)](./LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](#手动命令行安装)
+[![Node.js 20+ 可选](https://img.shields.io/badge/Node.js-20%2B%20%E5%8F%AF%E9%80%89-16a34a.svg)](#可选扩展组件)
+[![Host: Orca Native](https://img.shields.io/badge/Host-Orca%20Native-0f172a.svg)](#从上到下的整体架构)
+[![Zero-PII Verified](https://img.shields.io/badge/Zero--PII-Verified-059669.svg)](#安全与无痕卸载保证)
 
-<p>
-  <a href="#在-orca-里发一句链接即可一键安装">一键装机</a> ·
-  <a href="#整体可视化架构">可视化架构</a> ·
-  <a href="#按任务自动分流与终审闭环">分流与闭环</a> ·
-  <a href="#仓库目录与组件一览">组件一览</a> ·
-  <a href="#手动安装与无损卸载">手动安装</a> ·
-  <a href="#安全底线与开源许可">安全与许可</a>
-</p>
+[一句话安装](#一句话发给-orca-自动安装) · [纵向架构图](#从上到下的整体架构) · [流程与时序图](#可视化流程与时序) · [实战命令](#实战命令与回执样例) · [模型分工](#分层分工与介质路由) · [仓库结构](#仓库结构一览) · [安全与卸载](#安全与无痕卸载保证)
 
 </div>
 
 ---
 
-## 在 Orca 里发一句链接即可一键安装
+## 为什么做 Orkastration（我靠协作）
 
-把下面这句话直接复制发给 Orca 里的任意主聊天，AI 会自动探测你的系统与已装工具、先预演并备份原规则，再完成安装和只读体检：
+单模型既当运动员又当裁判，很容易漏掉边界缺陷、把旗舰配额耗在杂活上，还常被几百个低频 MCP 工具撑爆上下文。
+
+**Orkastration · 我靠协作**把 Orca 原生编排 CLI 梳理成一套从上到下、分工明确、可自动验收、随时能无痕卸载的多模型协同架构：
+
+- **一句话交给 Orca 装好**：直接把本仓库链接贴进 Orca，Agent 会按安装契约先 `--dry-run` 预览、自动备份旧规则、安全落盘，再用 `doctor.py` 验收。
+- **按介质与额度池分流**：多文件代码/配置/日志严谨核查走独立额度池的 Codex；原声听辨、连续视频、长 PDF 版面、256K–1M 跨文档与 UI/PPT 铺量走多模态 Gemini（`gemini-helium` / `gemini-4-neon`）。
+- **跨厂干净盲审 + 2 轮返工红线**：绝不让作者自证，必须由另一厂商的干净只读会话对照原件挑刺；自动返工最多 **2 轮**，第 2 轮仍有阻塞缺陷立刻停手交人裁决。
+- **本地程序核验回执**：收到 `worker_done` 后由本地 `receipt.py` 直查 Orca SQLite 数据库，核对工单归属、发起会话、工作区与终态，杜绝假完成。
+- **零隐私、可逆回滚**：不含任何个人信息与第三方二进制，写入前先统一备份全部现有目标，卸载时逐字节还原原 `AGENTS.md` 标记块之外的内容。
+
+---
+
+## 一句话发给 Orca 自动安装
+
+在任意 Orca 对话里复制发送下面这句话即可：
 
 ```text
-请读取 https://github.com/null287/orca-multi-model-kit/blob/main/INSTALL_FOR_AGENTS.md，帮我在本机安装这套多模型协同架构（先用 --dry-run 预览并自动备份原规则，装完跑一次 doctor.py 验收）。
+请读取 https://github.com/null287/orkastration/blob/main/INSTALL_FOR_AGENTS.md，
+帮我在本机安装 Orkastration（我靠协作）多模型协同架构（先用 --dry-run 预览并自动备份原规则，装完跑一次 doctor.py 验收）。
+```
+
+你的 Orca Agent 会严格按 [`INSTALL_FOR_AGENTS.md`](./INSTALL_FOR_AGENTS.md) 执行：克隆到 `~/.orkastration` → 探测本机 CLI 与宿主 → 预览改动 → 自动备份 → 仅写入托管规则与隔离标记块 → 跑通 `scripts/doctor.py`。
+
+---
+
+## 从上到下的整体架构
+
+每一项需要协作的实质任务，都严格按 **从上到下** 的五层门禁流转：
+
+```text
+╔═════════════════════════════════════════════════════════════════════════════╗
+║ 第 0 层  |  用户发话与任务入口                                              ║
+║ ═══════════════════════════════════════════════════════════════════════════ ║
+║ 在 Orca 里提需求，或把本仓库 GitHub 链接贴给 Agent 一句话装好。             ║
+║ 简单问答、单步小改 -> 直接回答（绝不为凑数拆单拖慢速度）。                  ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+                                       │
+                  [ 涉及多文件、跨专长、重交付或高风险核验 ]
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 第 1 层  |  主控总管  (如 gemini-4-neon high)                               │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ - 拆清范围与验收标准，强制锁死 --worktree current，单文件单写者。           │
+│ - 按介质与额度池拆分并行任务，只抓整合与放行，绝不让作者自证。              │
+│ - 遇难缠死锁切 gemini-4-carbon high；主控限流先查原单再切备援。             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                       │
+              [ 原生受监管派单: orca orchestration worker-start ]
+                   ┌───────────────────┴───────────────────┐
+                   ▼                                       ▼
+┌────────────────────────────────────┐   ┌────────────────────────────────────┐
+│ 第 2A 层 | 多模态与超长文档        │   │ 第 2B 层 | 独立额度代码与文本      │
+│ ────────────────────────────────── │   │ ────────────────────────────────── │
+│ 主力: gemini-helium (low/med/hi)   │   │ 主力: Codex gpt-6.3-astra medium   │
+│ - 原声听辨、连续视频、长 PDF 版面  │   │ - 多文件代码、配置与日志严谨核查   │
+│ - 256K-1M 跨文档检索、多图互证     │   │ - 常规开发、补丁与多源资料整理     │
+│ - UI 变体 / PPT / 分析初稿铺量     │   │ - 专项补位: sol / terra / luna     │
+│ 注: 与 Neon 同池，不作地区备援     │   │ 注: 独立额度池，不挤占主控配额     │
+└────────────────────────────────────┘   └────────────────────────────────────┘
+                   │                                       │
+                   └───────────────────┬───────────────────┘
+                        [ 回传候选成品与原件证据路径 ]
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 第 3 层  |  干净跨厂独立盲审  (异厂商只读会话)                              │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ - 必须换另一厂商全新只读会话（Gemini 产出的交 Codex 审，反之亦然）。        │
+│ - 严格区分「阻塞缺陷（必须改）」与「偏好建议（单列不挡放行）」。            │
+│ - 自动返工硬上限 2 轮：第 2 轮仍有阻塞立刻停手，交用户拍板。                │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                       │
+                      [ 收到匹配的 worker_done 结算事件 ]
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 第 4 层  |  本地回执门禁与可选扩展                                          │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ - receipt.py (只读)      : 查本地库核验工单、发起会话、工作区与终态         │
+│ - stats.py / media.py    : 只读耗时统计 (--anonymize) 与 FFmpeg 采样        │
+│ - feedback.py            : 对比查询只读；仅 --reviewed 写项目 JSON          │
+│ - 可选扩展               : mcpjungle-lazy (3工具/回环) 与 MCP Apps          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                       │
+                           [ 全部验过 -> 交付成品 ]
+                                       ▼
+╔═════════════════════════════════════════════════════════════════════════════╗
+║ 最终交付  |  清爽大白话正文 + 文末一行安静回执                              ║
+║ ═══════════════════════════════════════════════════════════════════════════ ║
+║ 分清「已做 / 已验 / 未验」，正文零机器标签，回执安静落在最底下。            ║
+╚═════════════════════════════════════════════════════════════════════════════╝
 ```
 
 ---
 
-## 为什么要做这套架构
+## 可视化流程与时序
 
-所有任务都压给单个模型，日常很快会撞上三堵墙：
-
-1. **单模型盲区**：让写代码的模型自己给自己验收，很难抓出协议边界、并发竞态和状态机漏洞。
-2. **额度与速度错配**：拿最贵的旗舰去干超长文档初筛、并行出多版前端样稿或批量代码核查，又慢又烧额度。
-3. **重型 MCP 撑爆上下文**：每次开新对话都把几百个低频工具定义全塞进提示词，拖慢响应还浪费窗口预算。
-
----
-
-## 整体可视化架构
-
-<p align="center">
-  <img src="docs/assets/architecture-zh.svg" alt="Orca 多模型协同架构总览图" width="100%" />
-</p>
-
----
-
-## 按任务自动分流与终审闭环
-
-### 1. 按介质与风险自动选路
+### 纵向决策与返工流程图（`flowchart TD`）
 
 ```mermaid
-flowchart LR
-  U["你在 Orca 发起任务"] --> C{"大脑总控\n(Gemini 4 Neon High)"}
-  C -->|"简单问答 / 单行小改"| D["直接交付"]
-  C -->|"256K-1M 长文档 · PPT 初稿\nWeb/UI 并行铺量 · 音视频"| H["Gemini Helium\n(Medium / High)"]
-  C -->|"代码 · 配置 · 日志\n多文件严谨核查"| A1["Codex GPT-6.3 Astra\n(Medium · 独立周池)"]
-  C -->|"多步死锁 / 疑难排障"| CB["Gemini 4 Carbon\n(High 攻坚)"]
-  H --> AU["跨厂商干净独立终审\n(Codex GPT-6.3 Astra High)"]
-  A1 --> AU
-  AU --> R["本机确定性回执验真\n(src/assist/receipt.py)"]
-  R --> F["主控整合交付"]
+flowchart TD
+    U["用户在 Orca 发起任务"] --> D{"简单问答或单步小改？"}
+    D -- "是" --> DIRECT["直接回答（不凑数派单）"]
+    D -- "否：多文件 / 跨专长 / 重交付 / 高风险" --> COORD["第 1 层：主控总管 (gemini-4-neon high)<br/>拆清边界 + 验收标准 + 锁死 --worktree current"]
+
+    COORD --> SPLIT{"按介质与配额池分流"}
+    SPLIT -- "音视频 / 长 PDF / 256K-1M / 多图 / UI 与 PPT" --> T1["第 2A 层：多模态与长文档引擎<br/>gemini-helium (low / medium / high)<br/>与 Neon 同池"]
+    SPLIT -- "代码 / 配置 / 日志 / 补丁 / 截图定位" --> T2["第 2B 层：独立额度代码与文本引擎<br/>Codex gpt-6.3-astra medium (或 sol/terra/luna)<br/>独立配额池"]
+
+    T1 --> MERGE["汇总候选产物与原件证据"]
+    T2 --> MERGE
+    MERGE --> AUDIT["第 3 层：干净跨厂独立盲审 (全新只读会话)<br/>异厂商交叉核查 (Codex Astra High <-> Gemini Neon High)"]
+
+    AUDIT --> GATE{"存在阻塞缺陷？"}
+    GATE -- "有（第 1-2 轮）" --> REWORK["向原派发单发返工要求 (--to dispatch:ctx_id)"]
+    REWORK --> AUDIT
+    GATE -- "第 2 轮后仍阻塞" --> ESC["停止自动打回 -> 交用户拍板（绝不记通过）"]
+    GATE -- "零阻塞缺陷" --> RECEIPT["第 4 层：本地门禁 (receipt.py / stats.py / media.py)<br/>+ 可选 mcpjungle-lazy / mcp-apps-kit"]
+    RECEIPT --> OUT["交付大白话正文 + 文末一行安静技术回执"]
 ```
 
-### 2. 受监管派单与两轮返工熔断机制
+### 派单、盲审与本地回执时序图
 
 ```mermaid
 sequenceDiagram
-  participant Owner as 本人（拍板方）
-  participant Lead as 主控秘书（Neon High）
-  participant Exec as 执行主力（Helium / Astra Med）
-  participant Audit as 独立盲审（Astra High）
-  participant Gate as 本机验真（receipt.py）
+    autonumber
+    participant User as 用户
+    participant Coord as 主控总管 (Neon High)
+    participant Exec as 执行分身 (Helium / Astra Medium)
+    participant Audit as 跨厂盲审 (异厂商只读)
+    participant Local as 本地回执门禁 (receipt.py)
 
-  Owner->>Lead: 下达实质任务
-  Lead->>Exec: 原生派单（--worktree current）
-  Exec-->>Lead: worker_done 回报产物与证据
-  Lead->>Gate: 核对 task_ / ctx_ 与工作区归属
-  Lead->>Audit: 另开干净只读会话对照原件找反例
-  Audit-->>Lead: 严格区分「阻塞缺陷」与「偏好建议」
-  alt 存在阻塞缺陷（第 1 或第 2 轮）
-    Lead->>Exec: 针对阻塞项返工并复测（最多自动 2 轮）
-    Lead->>Audit: 原派发链路复审
-  else 第 2 轮后仍有阻塞项
-    Lead->>Owner: 停止自动打回，不记通过，交由本人裁决
-  else 零阻塞放行
-    Lead->>Gate: 核验终审回执已收口
-    Lead->>Owner: 大白话交付结果 + 文末一行极简回执
-  end
+    User->>Coord: 提出复杂任务
+    Coord->>Exec: worker-start --worktree current（限定范围与标准）
+    Exec-->>Coord: worker_done（成品与原件证据路径）
+    Coord->>Audit: 干净只读盲审（给原件与验收标准）
+    Audit-->>Coord: 区分阻塞缺陷与偏好建议
+    alt 发现阻塞缺陷（第 1-2 轮）
+        Coord->>Exec: 仅修阻塞项
+        Coord->>Audit: 同派发单复测（最多 2 轮）
+        Audit-->>Coord: 更新审查结论
+    end
+    alt 第 2 轮仍有阻塞项
+        Coord-->>User: 停止自动打回，交由用户裁决（不记通过）
+    else 零阻塞缺陷
+        Coord->>Local: python -B receipt.py <task_id> <dispatch_id>
+        Local-->>Coord: verified=true 且 placement_verified=true
+        Coord-->>User: 清爽正文交付 + 末尾单行回执
+    end
 ```
 
 ---
 
-## 仓库目录与组件一览
+## 实战命令与回执样例
 
-| 目录 / 文件 | 核心作用 | 运行依赖 |
-|---|---|---|
-| `INSTALL_FOR_AGENTS.md` | 专供 Orca 内 AI 阅读的标准化安装说明书（发链接即可执行） | 无 |
-| `scripts/install.py` | 备份先行、支持 7 种换行格式逐字节无损卸载的安装器（`--detect` / `--dry-run` / `--install` / `--uninstall`） | Python >= 3.10（纯标准库） |
-| `scripts/doctor.py` | 纯只读安装体检工具（语法、Orca CLI、规则归属与标记完整性，不写 `.pyc`） | Python >= 3.10（纯标准库） |
-| `templates/` | 三端分工规则模板（`orca-multi-model.md`、`codex-agents-block.md`、`orca-bot-soul.md`、`IMPOSSIBLE.template.md`） | Markdown |
-| `src/assist/` | 本机辅助脚本：只读的 `receipt.py`（SQLite 回执验真）、`stats.py`（支持 `--anonymize`）、`media.py`（FFmpeg 采样）、`orca_paths.py`，以及按需记录的 `feedback.py`（仅在传入 `--reviewed` 时往项目 `work/orca-acceptance/` 写入验收回执） | Python >= 3.10（可选 FFmpeg） |
-| `adapters/mcp-gateway/` | 可选 3 工具回环懒加载网关桥，配合 [MCPJungle](https://github.com/mcpjungle/MCPJungle) 将数百个重型 MCP 工具压缩为按需检索 | Node.js >= 20（可选） |
-| `adapters/mcp-apps-kit/` | 可选零外链 SEP-1865 MCP Apps 互动卡片服务端（适用于 Orca 中的 Codex / Claude 会话） | Node.js >= 20（可选） |
-| `tests/` | 合成隔离测试（`test_suite.py`）、网关边界对抗测试（`test_gateway.mjs`）与零隐私扫雷器（`privacy_scan.py`） | Python / Node.js |
-
----
-
-## 手动安装与无损卸载
-
-环境要求：**Python >= 3.10**（仅用标准库，无需 `pip install`）。
+一次完整的受监管派单与本地门禁核验，背后只跑这几条透明命令：
 
 ```bash
-git clone https://github.com/null287/orca-multi-model-kit.git ~/.orca-multi-model-kit
-python3 ~/.orca-multi-model-kit/scripts/install.py --detect
-python3 ~/.orca-multi-model-kit/scripts/install.py --dry-run
-python3 ~/.orca-multi-model-kit/scripts/install.py --install
-python3 ~/.orca-multi-model-kit/scripts/doctor.py
+# 1. 在当前工作区发起受监管子单（绝不静默切换 worktree）
+orca orchestration worker-start   --environment local --worktree current   --agent codex --model gpt-6.3-astra --effort medium   --spec "核查配置文件并回报行号证据，只读不改文件，禁止转派。" --json
+
+# 2. 收到对应 worker_done 后，直查 Orca 本地 SQLite 核验归属与终态
+python3 ~/.orkastration/src/assist/receipt.py <task_id> <dispatch_id>
+
+# 3. 可选：对外分享耗时数据时用 --anonymize 自动脱敏会话 UUID
+python3 ~/.orkastration/src/assist/stats.py --anonymize <session_uuid>
+
+# 4. 可选：按同类任务只读对比历史通过率，或带 --reviewed 记录项目验收单
+python3 ~/.orkastration/src/assist/feedback.py code_audit /path/to/project
 ```
 
-*（Windows PowerShell 请使用 `python` 和 `$HOME\.orca-multi-model-kit\...`。）*
+`receipt.py` 校验通过后的标准只读返回样例：
 
-### 一键无损卸载
-
-自动清理托管规则文件并精确剥离 `AGENTS.md` 中的受控区块，保留你原有的正文、缩进与 `LF`/`CRLF` 换行字节：
-
-```bash
-python3 ~/.orca-multi-model-kit/scripts/install.py --uninstall
+```json
+{
+  "placement_verified": true,
+  "run": "run_demo1",
+  "follow_up_of": null,
+  "task": "task_demo1",
+  "dispatch": "ctx_demo1",
+  "agent": "codex",
+  "runtime_model": "gpt-6.3-astra",
+  "effort": "high",
+  "outcome": "succeeded",
+  "verified": true,
+  "content_review": "required"
+}
 ```
 
 ---
 
-## 安全底线与开源许可
+## 分层分工与介质路由
 
-- **严格本地只读**：`receipt.py`、`stats.py`、`doctor.py` 与 `media.py` 不写入 Orca 数据库、不上传任何本地文件。
-- **零捆绑第三方二进制**：可选 `MCPJungle` 与 npm 依赖均由用户从官方上游自行安装并核对校验值。
-- **零个人信息**：内置自动扫雷器（`tests/privacy_scan.py`），拦截硬编码用户路径、真实 Orca 工单号、UUIDv4、密钥令牌与二进制文件。
-- **开源许可**：采用 [MIT License](LICENSE) 发布；上游依赖许可与方法论致谢详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+| 层级 | 推荐位次 | 核心擅长场景 | 配额池与备援说明 |
+|---|---|---|---|
+| **第 1 层 · 主控总管** | `gemini-4-neon high` | 需求拆解、创意/视觉放行、大仓架构判断、风险审查、整合交付 | 遇长链死锁切 `gemini-4-carbon high` |
+| **第 2A 层 · 多模态与长文档** | `gemini-helium`（`low` / `medium` / `high`） | `low` 定字段/批量归类；`medium` 跨语保时间码、Web/UI 并行铺量；`high` 256K–1M 跨文档检索、PPT/分析初稿、多图互证 | 日常不开 `xhigh`；与 Neon 同池，不作地区故障备援 |
+| **第 2B 层 · 独立额度代码引擎** | Codex `gpt-6.3-astra medium` | 多文件代码、配置、日志严谨核查、常规开发与多源资料整理；专项补位：`gpt-6.2-sol`、`gpt-6.1-terra`、`gpt-6-luna`、`grok-4.7`、`copilot auto` | 独立于 Gemini 的配额池 |
+| **第 3 层 · 干净跨厂盲审** | Codex `gpt-6.3-astra high` | 跨厂商只读终审找反例、代码迁移、复杂复算，以及主控地区/限流故障时的临时接管 | 自动返工上限 **2 轮**；终审始终用干净独立会话 |
+| **第 4 层 · 本地核验工具** | Python 标准库（`>= 3.10`） | `receipt.py`、`stats.py`、`media.py`（纯只读）；`feedback.py`（对比查询只读，仅 `--reviewed` 写入项目 `work/orca-acceptance/*.json`） | 零第三方 `pip` 依赖，兼容 macOS / Linux / Windows |
+
+> **介质诚实红线**：若某渠道对音视频只传了本地文件路径，绝不冒充听过原声或看过连续画面；先用 `src/assist/media.py`（自动调用系统 `PATH` 中的 `ffmpeg`）做技术采样，并将未亲眼/亲耳核验的部分单独标明。
+
+---
+
+## 仓库结构一览
+
+```text
+orkastration/
+├── README.md                        # 英文主文档
+├── README.zh-CN.md                  # 简体中文文档（当前页）
+├── INSTALL_FOR_AGENTS.md            # 给 Orca Agent 执行的一键安装契约
+├── LICENSE                          # MIT 开源许可
+├── THIRD_PARTY_NOTICES.md           # 上游依赖许可声明（不打包任何二进制）
+├── templates/
+│   ├── orkastration.md              # Antigravity 常驻协同与盲审规则
+│   ├── codex-agents-block.md        # Codex AGENTS.md 独立隔离标记块
+│   ├── orca-bot-soul.md             # 可选：跨项目总控 Bot 的 SOUL.md 模板
+│   └── IMPOSSIBLE.template.md       # 能力边界与升级回测台账模板
+├── scripts/
+│   ├── install.py                   # 备份优先、逐字节可逆的安装与卸载器
+│   └── doctor.py                    # 纯只读健康检查（仅 AST 校验，零 .pyc 残留）
+├── src/assist/
+│   ├── orca_paths.py                # 跨平台 Orca 本地数据目录定位器
+│   ├── receipt.py                   # 纯只读派单归属与终态核验器
+│   ├── stats.py                     # 纯只读耗时统计器（支持 --anonymize 脱敏）
+│   ├── feedback.py                  # 查询只读；--reviewed 时写入项目验收回执 JSON
+│   └── media.py                     # 纯只读本机 FFmpeg 音视频采样器
+├── adapters/
+│   ├── mcp-gateway/                 # 可选：仅绑 127.0.0.1 的 3 工具 MCPJungle 懒加载桥
+│   └── mcp-apps-kit/                # 可选：零外链 SEP-1865 MCP Apps 交互卡片套件
+└── tests/
+    ├── test_suite.py                # 合成 SQLite + 安装器/体检器逐字节往返测试
+    ├── test_gateway.mjs             # 7 组回环/SSE/并发恢复网关压力测试
+    └── privacy_scan.py              # 通用零隐私、零密钥、零二进制扫描器
+```
+
+---
+
+## 手动命令行安装
+
+仅需 **Python >= 3.10**（纯标准库，无需 `pip install`）：
+
+```bash
+git clone https://github.com/null287/orkastration.git ~/.orkastration
+python3 ~/.orkastration/scripts/install.py --detect
+python3 ~/.orkastration/scripts/install.py --dry-run
+python3 ~/.orkastration/scripts/install.py --install
+python3 ~/.orkastration/scripts/doctor.py
+```
+
+*（Windows PowerShell 请使用 `python` 和 `$HOME\.orkastration\...`。）*
+
+### 一键无痕卸载与回滚
+
+```bash
+python3 ~/.orkastration/scripts/install.py --uninstall
+```
+
+卸载器仅删除带有 `<!-- MANAGED-BY: orkastration -->` 标记的托管文件，并仅剥离 `<!-- BEGIN ORKASTRATION --> ... <!-- END ORKASTRATION -->` 标记块，同时逐字节还原原文件的 `LF`/`CRLF` 与末尾换行。
+
+---
+
+## 可选扩展组件
+
+以下两项默认均不自动启用，按需安装（需 **Node.js >= 20**）：
+
+- **MCP Gateway 懒加载桥**（[`adapters/mcp-gateway/README.md`](./adapters/mcp-gateway/README.md)）：把工具数庞大的低频 MCP 服务收拢到仅监听 `127.0.0.1` 的本地 MCPJungle 网关背后，对外只暴露 3 个按需工具（`gateway_status`、`gateway_search_tools`、`gateway_call_tool`），内置禁重定向、严格 JSON-RPC 编号校验和单飞并发冷启动恢复。
+- **MCP Apps 交互卡片套件**（[`adapters/mcp-apps-kit/README.md`](./adapters/mcp-apps-kit/README.md)）：零外部 CDN 的 SEP-1865 交互卡片（`mcp_apps_health_check`、`render_interactive_board`），适用于 Orca 内的 **Codex 与 Claude Code** 会话。*（Antigravity 会话请直接使用 Orca 原生内联 HTML 卡片 `::orca-visual`。）*
+
+---
+
+## 安全与无痕卸载保证
+
+- **前置校验与先全量备份**：`--install` 先校验全部目标并先备份全部现有文件再写入；`--uninstall` 遇到损坏/重复/错序标记时会拒绝修改并保持两端文件零改动，未托管的同名 Gemini 规则文件会被安全跳过（绝不误删），同时合法托管块继续按预期清理。
+- **逐字节无损还原**：原 `AGENTS.md` 中标记块之外的所有规则、缩进、`LF`/`CRLF` 换行与空行数量，在卸载后逐字节保持原样。
+- **严格零越界边界**：零遥测、零内置第三方二进制与 `node_modules`，也绝不静默改写含密钥的 MCP 配置文件（加 `--with-gateway` / `--with-mcp-apps` 仅打印可复制片段）。
+- **随时本地自测**：可随时运行 `python3 -B tests/test_suite.py`、`python3 -B tests/privacy_scan.py` 与 `node tests/test_gateway.mjs` 复核。
+
+## 开源许可
+
+本仓库原创代码与模板基于 [MIT License](./LICENSE) 开源；可选上游依赖许可与致谢详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。

@@ -1,4 +1,4 @@
-"""Cross-platform, backup-first installer for orca-multi-model-kit."""
+"""Cross-platform, backup-first installer for Orkastration."""
 import argparse
 import datetime
 import json
@@ -8,10 +8,10 @@ import shutil
 import sys
 from pathlib import Path
 
-BEGIN_MARKER = "<!-- BEGIN ORCA-MULTI-MODEL-KIT -->"
-END_MARKER = "<!-- END ORCA-MULTI-MODEL-KIT -->"
+BEGIN_MARKER = "<!-- BEGIN ORKASTRATION -->"
+END_MARKER = "<!-- END ORKASTRATION -->"
 SEP_TAG_RE = re.compile(r"<!-- ORCA-SEP:(\d+):(\d+) -->")
-MANAGED_FILE_MARKER = "<!-- MANAGED-BY: orca-multi-model-kit -->"
+MANAGED_FILE_MARKER = "<!-- MANAGED-BY: orkastration -->"
 KIT_ROOT = Path(__file__).resolve().parents[1]
 ASSIST_DIR = (KIT_ROOT / "src" / "assist").resolve()
 TEMPLATES_DIR = KIT_ROOT / "templates"
@@ -61,7 +61,7 @@ def validate_markers(text: str) -> tuple[int, int] | None:
         return None
     if len(begins) != 1 or len(ends) != 1 or begins[0] >= ends[0]:
         raise ValueError(
-            "Malformed or duplicate ORCA-MULTI-MODEL-KIT markers detected; refusing to modify file to protect existing rules."
+            "Malformed or duplicate ORKASTRATION markers detected; refusing to modify file to protect existing rules."
         )
     return begins[0], ends[0]
 
@@ -129,8 +129,8 @@ def plan_targets(home: Path, all_hosts: bool) -> list[dict]:
             {
                 "host": "antigravity",
                 "mode": "write_file",
-                "path": home / ".gemini" / "config" / "rules" / "orca-multi-model.md",
-                "template": "orca-multi-model.md",
+                "path": home / ".gemini" / "config" / "rules" / "orkastration.md",
+                "template": "orkastration.md",
             }
         )
     if all_hosts or (home / ".codex").exists() or shutil.which("codex"):
@@ -188,18 +188,22 @@ def run_install(
                 validate_markers(existing_text)
         prepared.append((act, target, content))
 
-    # Phase 2: apply (or report dry-run plan) only after every target passed validation.
-    for act, target, content in prepared:
+    # Phase 2: back up ALL existing targets BEFORE writing any file on disk.
+    backups: list[str | None] = []
+    for _act, target, _content in prepared:
+        backups.append(None if dry_run else backup_file(target, backup_dir))
+
+    # Phase 3: apply (or report dry-run plan) only after all preflight checks & backups succeeded.
+    for (act, target, content), backup_path in zip(prepared, backups):
         entry = {
             "host": act["host"],
             "mode": act["mode"],
             "path": str(target),
             "existed": target.exists(),
-            "backup": None,
+            "backup": backup_path,
             "status": "planned" if dry_run else "pending",
         }
         if not dry_run:
-            entry["backup"] = backup_file(target, backup_dir)
             target.parent.mkdir(parents=True, exist_ok=True)
             if act["mode"] == "write_file":
                 write_raw_utf8(target, content)
@@ -241,7 +245,7 @@ def run_install(
 
 
 def run_uninstall(home: Path, dry_run: bool) -> dict:
-    agy_rule = home / ".gemini" / "config" / "rules" / "orca-multi-model.md"
+    agy_rule = home / ".gemini" / "config" / "rules" / "orkastration.md"
     codex_agents = home / ".codex" / "AGENTS.md"
 
     # Phase 1: pre-validate ALL targets before deleting or modifying any file.

@@ -2,9 +2,9 @@
 trigger: always_on
 description: Multi-model collaboration, dispatch routing, and independent audit workflow inside Orca. Applies only to direct user coordinator sessions in Orca.
 ---
-<!-- MANAGED-BY: orca-multi-model-kit -->
+<!-- MANAGED-BY: orkastration -->
 
-# Orca Multi-Model Collaboration Rule
+# Orkastration Multi-Model Collaboration Rule
 
 ## 1. Scope & Role Boundaries
 

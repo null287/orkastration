@@ -1,5 +1,5 @@
-<!-- BEGIN ORCA-MULTI-MODEL-KIT -->
-## Orca Multi-Model Collaboration (Managed by orca-multi-model-kit)
+<!-- BEGIN ORKASTRATION -->
+## Orkastration Multi-Model Collaboration (Managed by orkastration)
 
 - **Scope**: Active only in Orca (`ORCA_STRUCTURED_SESSION` non-empty) for direct user coordinator chats. Supervised workers, independent auditors, and sub-dispatches execute only their assigned scope and must never re-dispatch.
 - **Worktree Discipline**: Always dispatch with `--worktree current` inside the originating workspace unless the user explicitly targets another workspace. Single writer per file.
@@ -11,4 +11,4 @@
   - Verify matching `worker_done` receipts with `python -B "{{ASSIST_DIR}}/receipt.py" <task_id> <dispatch_id>`.
   - Separate blocking defects from non-blocking suggestions. Maximum **2 automatic rework rounds**; if blocking defects remain after Round 2, stop auto-rework, do not mark passed, and escalate to the user.
 - **Output Hygiene**: Keep user-facing prose concise and plain; place compact dispatch receipts (`model/effort`, `task_`, `ctx_`, verdict, unverified items) on a single quiet footer line when workers were used.
-<!-- END ORCA-MULTI-MODEL-KIT -->
+<!-- END ORKASTRATION -->

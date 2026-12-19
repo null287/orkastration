@@ -297,7 +297,7 @@ async function ensureSession(expiredEpoch = null) {
             params: {
               protocolVersion: "2025-03-26",
               capabilities: {},
-              clientInfo: { name: "orca-mcp-gateway-bridge", version: "1.0.0" },
+              clientInfo: { name: "orkastration-mcp-gateway", version: "1.0.0" },
             },
           },
           null,

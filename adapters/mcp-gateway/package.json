@@ -1,5 +1,5 @@
 {
-  "name": "orca-mcp-gateway-bridge",
+  "name": "orkastration-mcp-gateway",
   "version": "1.0.0",
   "private": true,
   "type": "module",

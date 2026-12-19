@@ -163,7 +163,7 @@ def test_install_doctor_uninstall():
         )
         dry_data = json.loads(dry.stdout)
         assert dry_data["dry_run"] is True and len(dry_data["actions"]) == 2
-        assert not (fake_home / ".gemini" / "config" / "rules" / "orca-multi-model.md").exists()
+        assert not (fake_home / ".gemini" / "config" / "rules" / "orkastration.md").exists()
 
         inst = subprocess.run(
             [
@@ -184,7 +184,7 @@ def test_install_doctor_uninstall():
         updated_bytes = existing_agents.read_bytes()
         assert updated_bytes.startswith(original_user_bytes)
         updated_agents = updated_bytes.decode("utf-8")
-        assert "<!-- BEGIN ORCA-MULTI-MODEL-KIT -->" in updated_agents
+        assert "<!-- BEGIN ORKASTRATION -->" in updated_agents
         assert "{{ASSIST_DIR}}" not in updated_agents
 
         # Idempotent re-install should not duplicate block
@@ -197,7 +197,7 @@ def test_install_doctor_uninstall():
             ],
             capture_output=True, text=True, check=True,
         )
-        assert existing_agents.read_text(encoding="utf-8").count("<!-- BEGIN ORCA-MULTI-MODEL-KIT -->") == 1
+        assert existing_agents.read_text(encoding="utf-8").count("<!-- BEGIN ORKASTRATION -->") == 1
 
         # Doctor passes on isolated home
         doc = subprocess.run(
@@ -212,7 +212,7 @@ def test_install_doctor_uninstall():
             [sys.executable, "-B", str(SCRIPTS / "install.py"), "--uninstall", "--home", str(fake_home)],
             capture_output=True, text=True, check=True,
         )
-        assert not (fake_home / ".gemini" / "config" / "rules" / "orca-multi-model.md").exists()
+        assert not (fake_home / ".gemini" / "config" / "rules" / "orkastration.md").exists()
         restored_bytes = existing_agents.read_bytes()
         assert restored_bytes == original_user_bytes, f"restored mismatch: {restored_bytes!r}"
 
@@ -243,7 +243,7 @@ def test_install_doctor_uninstall():
             assert existing_agents.read_bytes() == sample_bytes, f"byte mismatch for {sample_bytes!r}: got {existing_agents.read_bytes()!r}"
 
         # Unowned same-name Gemini rule must NOT be overwritten, reported ok by doctor, or deleted on uninstall
-        agy_rule = fake_home / ".gemini" / "config" / "rules" / "orca-multi-model.md"
+        agy_rule = fake_home / ".gemini" / "config" / "rules" / "orkastration.md"
         agy_rule.parent.mkdir(parents=True, exist_ok=True)
         agy_rule.write_bytes(b"# User custom rule\n")
         refuse = subprocess.run(
@@ -276,7 +276,7 @@ def test_install_doctor_uninstall():
             [sys.executable, "-B", str(SCRIPTS / "install.py"), "--install", "--all-hosts", "--backup-dir", str(test_backups), "--home", str(fake_home)],
             capture_output=True, text=True, check=True,
         )
-        existing_agents.write_bytes(b"User header\n<!-- BEGIN ORCA-MULTI-MODEL-KIT -->\nUser body\n")
+        existing_agents.write_bytes(b"User header\n<!-- BEGIN ORKASTRATION -->\nUser body\n")
         bad_un = subprocess.run(
             [sys.executable, "-B", str(SCRIPTS / "install.py"), "--uninstall", "--home", str(fake_home)],
             capture_output=True, text=True,
@@ -290,7 +290,7 @@ def test_install_doctor_uninstall():
         assert doc_partial.returncode != 0 and json.loads(doc_partial.stdout)["ok"] is False
 
         # Empty marker pair in AGENTS.md must also fail doctor
-        existing_agents.write_bytes(b"<!-- BEGIN ORCA-MULTI-MODEL-KIT -->\n<!-- END ORCA-MULTI-MODEL-KIT -->\n")
+        existing_agents.write_bytes(b"<!-- BEGIN ORKASTRATION -->\n<!-- END ORKASTRATION -->\n")
         doc_empty = subprocess.run(
             [sys.executable, "-B", str(SCRIPTS / "doctor.py"), "--home", str(fake_home)],
             capture_output=True, text=True,
